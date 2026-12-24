@@ -1,0 +1,82 @@
+{
+  "schema_version": "demo-clo-1.0",
+  "synthetic": true,
+  "note": "Original borrower-file demo fields with the exact SDD CLO credit states allowed. This is a configured collateral-data check, not a CLO waterfall, indenture-compliance test or credit decision. READY refers only to these configured data checks.",
+  "fields": [
+    {
+      "name": "record_id",
+      "type": "string",
+      "required": true,
+      "description": "Stable within this run: counterparty ID plus source CSV line number. It is not a permanent business key."
+    },
+    {
+      "name": "counterparty_id",
+      "type": "string",
+      "required": true,
+      "description": "Configured source label SDD_CLO; not an actual counterparty or obligor identifier."
+    },
+    {
+      "name": "loan_id",
+      "type": "string",
+      "required": true,
+      "description": "Original SDD facility_id, retained as text; unique within source and reporting date."
+    },
+    {
+      "name": "borrower_id",
+      "type": "string",
+      "required": true,
+      "description": "Original SDD obligor_id, retained as text. Multiple facilities may share an obligor."
+    },
+    {
+      "name": "reporting_date",
+      "type": "date",
+      "required": true,
+      "description": "Snapshot date in YYYY-MM-DD format."
+    },
+    {
+      "name": "outstanding_balance",
+      "type": "decimal",
+      "required": true,
+      "minimum": "0",
+      "description": "Outstanding principal in units of the stated currency, with two decimal places. Missing is distinct from zero; no FX conversion occurs."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": true,
+      "description": "Currency code explicitly supplied by the source and allowed by its mapping."
+    },
+    {
+      "name": "maturity_date",
+      "type": "date",
+      "required": true,
+      "description": "Contractual maturity date in YYYY-MM-DD format; this demo flags dates before reporting_date for review, without declaring the source date invalid."
+    },
+    {
+      "name": "loan_status",
+      "type": "enum",
+      "required": true,
+      "allowed": [
+        "Performing",
+        "Watchlist",
+        "Distressed",
+        "Defaulted",
+        "Recovered",
+        "Prepaid",
+        "Sold",
+        "Matured"
+      ],
+      "description": "Original credit_state preserved exactly; no conversion from watchlist/distress to delinquency."
+    },
+    {
+      "name": "review_status",
+      "type": "enum",
+      "required": true,
+      "allowed": [
+        "READY",
+        "REVIEW"
+      ],
+      "description": "READY passes this demo's configured checks; REVIEW has one or more blocking issues. Neither is a credit decision."
+    }
+  ]
+}

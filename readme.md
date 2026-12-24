@@ -27,7 +27,7 @@ ETL pipelines ──► validated, standardised datasets ──► API / analyst
 | **Credit Foundation Model** | Config-driven framework for tokenising credit-event sequences, pretraining credit foundation models, fine-tuning them, and scoring portfolios. | [`credit-foundation-model/README.md`](credit-foundation-model/README.md) |
 | **Synthetic Data Designer** | Reproducible generator for an ESMA Annex 2-aligned Dutch RMBS monthly panel, including longitudinal loan dynamics and SQL validation. | [`synthetic-data-designer/README.md`](synthetic-data-designer/README.md) |
 | **API** | FastAPI backend and OpenAPI specification for programmatic access to processed credit data. | [`api/api-backend-main/readme.md`](api/api-backend-main/readme.md) |
-| **Application library** | Browser-based reference applications for data quality, CMBS data-provider workflows, data-centre junior-note analysis, and capital-structure modelling. | [`app-library/`](app-library/) |
+| **Application library** | Browser-based reference applications including Smart Mapper for counterparty-file standardisation, data quality, CMBS data-provider workflows, data-centre junior-note analysis, and capital-structure modelling. | [`app-library/`](app-library/) |
 | **MCP server** | Standalone Model Context Protocol server that lets AI clients discover the platform, inspect schemas, build filters, and sample API data. | [`mcp-server/README.md`](mcp-server/README.md) |
 
 ### Supported structured-finance datasets
@@ -108,6 +108,10 @@ calibration controls, and known limitations.
   [OpenAPI specification](api/api-backend-main/openapi.json).
 - **I want to see example user interfaces:** browse the
   [application library](app-library/).
+- **I want to demonstrate counterparty-file standardisation:** open the
+  [Smart Mapper](app-library/smart-mapper/readme.md) and its
+  [controlled CLO challenge](app-library/smart-mapper/examples/clo-challenge/README.md)
+  for synthetic inputs, a review report, exceptions and field-level lineage.
 
 ## Repository map
 
@@ -152,3 +156,4 @@ directory when redistributing it independently.
 
 - [luca.borella@algoritmica.ai](mailto:luca.borella@algoritmica.ai)
 - [dylan.thiam@algoritmica.ai](mailto:dylan.p.thiam@algoritmica.ai)
+

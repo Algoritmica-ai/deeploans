@@ -1,0 +1,37 @@
+{
+  "mapping_version": "demo-1.0",
+  "synthetic": true,
+  "note": "These explicit mappings are fictional demonstration contracts, not mappings inferred by AI or approved by a bank.",
+  "sources": [
+    {
+      "filename": "aster_lending_synthetic.csv",
+      "counterparty_id": "ASTER",
+      "counterparty_name": "Aster Lending (fictional)",
+      "delimiter": ",",
+      "fields": {
+        "loan_id": {"column": "Loan Ref", "type": "text"},
+        "borrower_id": {"column": "Customer Ref", "type": "text"},
+        "reporting_date": {"column": "Snapshot Date", "type": "date", "format": "%d/%m/%Y"},
+        "outstanding_balance": {"column": "Balance GBP", "type": "decimal", "decimal_separator": ".", "thousands_separator": ","},
+        "currency": {"column": "Currency", "type": "currency", "allowed": ["GBP"]},
+        "maturity_date": {"column": "Final Payment Date", "type": "date", "format": "%d/%m/%Y"},
+        "loan_status": {"column": "Account State", "type": "enum", "values": {"Current": "CURRENT", "Late": "DELINQUENT", "Closed": "CLOSED"}}
+      }
+    },
+    {
+      "filename": "lido_credit_synthetic.csv",
+      "counterparty_id": "LIDO",
+      "counterparty_name": "Lido Credit (fictional)",
+      "delimiter": ";",
+      "fields": {
+        "loan_id": {"column": "id_prestito", "type": "text"},
+        "borrower_id": {"column": "id_cliente", "type": "text"},
+        "reporting_date": {"column": "data_riferimento", "type": "date", "format": "%Y-%m-%d"},
+        "outstanding_balance": {"column": "capitale_residuo", "type": "decimal", "decimal_separator": ",", "thousands_separator": "."},
+        "currency": {"column": "valuta", "type": "currency", "allowed": ["EUR"]},
+        "maturity_date": {"column": "scadenza", "type": "date", "format": "%Y-%m-%d"},
+        "loan_status": {"column": "stato", "type": "enum", "values": {"regolare": "CURRENT", "in_ritardo": "DELINQUENT", "estinto": "CLOSED"}}
+      }
+    }
+  ]
+}

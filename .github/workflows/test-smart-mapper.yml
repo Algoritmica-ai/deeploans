@@ -1,0 +1,36 @@
+name: Test Smart Mapper
+
+on:
+  pull_request:
+    paths:
+      - 'app-library/smart-mapper/**'
+      - '.github/workflows/test-smart-mapper.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app-library/smart-mapper/**'
+      - '.github/workflows/test-smart-mapper.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Test configured normalization
+        working-directory: app-library/smart-mapper
+        run: python3 -m unittest discover -s tests -v
+      - name: Regenerate the report
+        working-directory: app-library/smart-mapper
+        run: python3 run_demo.py
+      - name: Run the controlled CLO challenge and result assertions
+        working-directory: app-library/smart-mapper
+        run: python3 examples/clo-challenge/run_all.py
+      - name: Check that the committed reports are current
+        run: >-
+          git diff --exit-code --
+          app-library/smart-mapper/index.html
+          app-library/smart-mapper/examples/clo-challenge/Smart_Mapper_CLO_Challenge.html.gz

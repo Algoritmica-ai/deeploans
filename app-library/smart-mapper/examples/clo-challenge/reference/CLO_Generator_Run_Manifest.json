@@ -1,0 +1,36 @@
+{
+  "generated_by": "sdd 0.1.0",
+  "generated_at": "2026-12-24T15:05:39+0000",
+  "python": "3.12.14",
+  "platform": "Linux-6.12.120-145.218.amzn2023.x86_64-x86_64-with-glibc2.41",
+  "spec": {
+    "name": "clo_eu_leveraged_loans",
+    "asset_class": "clo",
+    "hash": "f969d3afb1c5a59a",
+    "base_hash": "2c5f554dcba43ccf",
+    "version": 1
+  },
+  "inputs": {
+    "entities": 100,
+    "periods": 6,
+    "seed": 42,
+    "scenario": "base"
+  },
+  "outputs": {
+    "files": 6,
+    "panel": "/home/user/workspace/runs/8a61350ebf12/all_cutoffs.parquet",
+    "surviving_entities": 148,
+    "originated": 60
+  },
+  "timings": {
+    "book_seconds": 0.14,
+    "ageing_seconds": 1.62,
+    "total_seconds": 2.03
+  },
+  "validation_passed": true,
+  "library_versions": {
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1"
+  }
+}

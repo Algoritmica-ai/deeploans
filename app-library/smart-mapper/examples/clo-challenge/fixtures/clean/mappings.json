@@ -1,0 +1,169 @@
+{
+  "mapping_version": "clo-counterparty-challenge-1.0",
+  "synthetic": true,
+  "note": "21 manually supplied field mappings; no automatic mapping discovery. Amounts are in currency units, with no scaling or FX conversion.",
+  "sources": [
+    {
+      "filename": "counterparty_a.csv",
+      "counterparty_id": "CP_A",
+      "counterparty_name": "Counterparty A (fictional)",
+      "delimiter": ",",
+      "fields": {
+        "loan_id": {
+          "column": "Facility Reference",
+          "type": "text"
+        },
+        "borrower_id": {
+          "column": "Borrower Reference",
+          "type": "text"
+        },
+        "reporting_date": {
+          "column": "As Of Date",
+          "type": "date",
+          "format": "%Y-%m-%d"
+        },
+        "outstanding_balance": {
+          "column": "Principal Balance",
+          "type": "decimal",
+          "decimal_separator": ".",
+          "thousands_separator": ","
+        },
+        "currency": {
+          "column": "Currency Code",
+          "type": "currency",
+          "allowed": [
+            "EUR",
+            "GBP"
+          ]
+        },
+        "maturity_date": {
+          "column": "Contractual Maturity",
+          "type": "date",
+          "format": "%Y-%m-%d"
+        },
+        "loan_status": {
+          "column": "Credit State",
+          "type": "enum",
+          "values": {
+            "Performing": "Performing",
+            "Watchlist": "Watchlist",
+            "Distressed": "Distressed",
+            "Defaulted": "Defaulted",
+            "Recovered": "Recovered",
+            "Prepaid": "Prepaid",
+            "Sold": "Sold",
+            "Matured": "Matured"
+          }
+        }
+      }
+    },
+    {
+      "filename": "counterparty_b.csv",
+      "counterparty_id": "CP_B",
+      "counterparty_name": "Counterparty B (fictional)",
+      "delimiter": ";",
+      "fields": {
+        "loan_id": {
+          "column": "id_finanziamento",
+          "type": "text"
+        },
+        "borrower_id": {
+          "column": "id_debitore",
+          "type": "text"
+        },
+        "reporting_date": {
+          "column": "data_rilevazione",
+          "type": "date",
+          "format": "%d/%m/%Y"
+        },
+        "outstanding_balance": {
+          "column": "saldo_residuo",
+          "type": "decimal",
+          "decimal_separator": ",",
+          "thousands_separator": "."
+        },
+        "currency": {
+          "column": "divisa",
+          "type": "currency",
+          "allowed": [
+            "EUR",
+            "GBP"
+          ]
+        },
+        "maturity_date": {
+          "column": "scadenza",
+          "type": "date",
+          "format": "%d/%m/%Y"
+        },
+        "loan_status": {
+          "column": "stato_credito",
+          "type": "enum",
+          "values": {
+            "regolare": "Performing",
+            "sorveglianza": "Watchlist",
+            "deteriorato": "Distressed",
+            "default": "Defaulted",
+            "recuperato": "Recovered",
+            "rimborsato": "Prepaid",
+            "ceduto": "Sold",
+            "scaduto": "Matured"
+          }
+        }
+      }
+    },
+    {
+      "filename": "counterparty_c.tsv",
+      "counterparty_id": "CP_C",
+      "counterparty_name": "Counterparty C (fictional)",
+      "delimiter": "\t",
+      "fields": {
+        "loan_id": {
+          "column": "loanRef",
+          "type": "text"
+        },
+        "borrower_id": {
+          "column": "customerRef",
+          "type": "text"
+        },
+        "reporting_date": {
+          "column": "reportDate",
+          "type": "date",
+          "format": "%m/%d/%Y"
+        },
+        "outstanding_balance": {
+          "column": "outstandingPrincipal",
+          "type": "decimal",
+          "decimal_separator": ".",
+          "thousands_separator": ","
+        },
+        "currency": {
+          "column": "currencyIso",
+          "type": "currency",
+          "allowed": [
+            "EUR",
+            "GBP"
+          ]
+        },
+        "maturity_date": {
+          "column": "legalFinalDate",
+          "type": "date",
+          "format": "%m/%d/%Y"
+        },
+        "loan_status": {
+          "column": "creditCode",
+          "type": "enum",
+          "values": {
+            "10": "Performing",
+            "20": "Watchlist",
+            "30": "Distressed",
+            "40": "Defaulted",
+            "50": "Recovered",
+            "60": "Prepaid",
+            "70": "Sold",
+            "80": "Matured"
+          }
+        }
+      }
+    }
+  ]
+}
