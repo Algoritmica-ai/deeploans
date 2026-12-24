@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Mapper | Counterparty file review</title>
+<style>
+:root{--ink:#172a2c;--muted:#526568;--line:#dbe4e2;--paper:#f5f8f6;--teal:#086756;--light:#e4f2ec;--amber:#9a5c14;--amberlight:#fff1d9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}header{background:#122d2b;color:#fff;padding:22px max(24px,calc((100vw - 1200px)/2))}header .brand{font-size:23px;font-weight:760;letter-spacing:-.7px}header .sub{font-size:12px;color:#b9d1c9;margin-left:12px}main{max-width:1248px;margin:auto;padding:30px 24px 48px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;color:var(--teal);font-weight:750}.pill{border:1px solid #c9d8d1;background:white;border-radius:20px;padding:5px 12px;font-size:12px;color:var(--teal);white-space:nowrap}h1{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-1.3px;margin:12px 0}h2{font-size:20px;letter-spacing:-.4px;margin:0 0 8px}h3{font-size:16px;margin:0 0 8px}.lede{max-width:750px;color:var(--muted);font-size:16px;margin:0 0 24px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.metric{padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:12px}.metric b{font-size:32px;line-height:1.1;display:block;margin-bottom:6px;letter-spacing:-1px}.metric span{color:var(--muted);font-size:13px}.metric.review{background:var(--amberlight);border-color:#f0d7ae}.metric.ready{background:var(--light);border-color:#c5dece}.note{font-size:13px;color:var(--muted)}nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:26px 0 20px;overflow:auto}nav button{background:transparent;color:var(--muted);padding:12px 16px;border:0;border-bottom:3px solid transparent;white-space:nowrap}nav button[aria-selected="true"]{border-bottom-color:var(--teal);color:var(--teal);font-weight:750}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px}.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:15px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter,.download{border:1px solid var(--line);border-radius:7px;background:white;padding:8px 12px;color:var(--ink)}.filter.active{background:var(--teal);color:white;border-color:var(--teal)}.download{font-size:13px;font-weight:650}input{padding:9px 12px;border:1px solid var(--line);border-radius:7px;min-width:190px}button:hover{filter:brightness(.97)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #5aa991;outline-offset:3px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;background:#f2f6f3;color:var(--muted);white-space:nowrap}td,th{padding:12px 11px;border-bottom:1px solid #e8eeea;vertical-align:top}td.money{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr:last-child td{border-bottom:0}.record-button{background:none;border:0;padding:0;color:var(--teal);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}tr.selected{background:#f0f8f4}.badge{display:inline-block;font-size:10px;font-weight:750;letter-spacing:.6px;padding:4px 7px;border-radius:5px;white-space:nowrap}.badge.ready{background:var(--light);color:var(--teal)}.badge.review{background:var(--amberlight);color:var(--amber)}.missing{color:var(--amber);font-style:italic}.empty{padding:20px;color:var(--muted);text-align:center}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.issue{border-left:3px solid #d5a155;background:#fff7e9;padding:12px 15px;margin:10px 0;border-radius:0 6px 6px 0}.issue strong{font-size:13px}.issue p{margin:4px 0 0;font-size:13px}.issue .action{color:var(--muted)}.good{background:var(--light);color:var(--teal);padding:14px;border-radius:7px;font-size:13px}.trace-title{display:flex;justify-content:space-between;gap:10px;align-items:start}.trace-title p{margin:0 0 14px;color:var(--muted);font-size:13px}code{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;background:#eff3f0;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}pre{background:#102e2a;color:#def2e8;padding:18px;border-radius:8px;font-size:12px;overflow:auto;line-height:1.6}details{margin-top:12px}summary{cursor:pointer;color:var(--teal);font-weight:650}.step{font-size:12px;color:var(--teal);font-weight:750;letter-spacing:1px;margin-bottom:8px}.scope{font-size:14px;color:var(--muted);margin:0}.exports{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.section[hidden]{display:none}footer{margin-top:20px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:16px}.tiny{font-size:11px;color:var(--muted)}.wrap{max-width:380px;overflow-wrap:anywhere}.source-card{margin-top:18px}.source-card h3{margin-bottom:3px}
+@media(max-width:700px){main{padding:24px 14px}header{padding:18px 16px}.metrics{grid-template-columns:repeat(2,1fr);gap:10px}.metric{padding:15px}.metric b{font-size:28px}.grid2{grid-template-columns:1fr}.panel{padding:16px}.topline{align-items:flex-start}header .sub{display:block;margin-left:0;margin-top:3px}nav button{padding:11px}.toolbar{align-items:stretch}.toolbar input{width:100%}.trace-title{display:block}footer{display:block}td,th{padding:10px 9px}}
+@media print{body{background:#fff}header{background:#fff;color:var(--ink);padding:0 24px}.sub{color:var(--muted)!important}.download,.filters,input,nav{display:none}.section[hidden]{display:block}.panel{break-inside:avoid}.scroll{overflow:visible}.metrics{grid-template-columns:repeat(4,1fr)}main{padding-top:15px}}
+</style>
+</head>
+<body>
+<header><span class="brand">Smart Mapper<span style="color:#7ed9ad">.</span></span><span class="sub">Counterparty file standardization · by Deeploans</span></header>
+<main>
+<div class="topline"><span class="eyebrow">A worked example for lending teams</span><span class="pill">100% synthetic data</span></div>
+<h1>Different files. One reviewable dataset.</h1>
+<p class="lede">Two fictional counterparties submit different formats. Configured mappings standardize the safe values, preserve their source, and flag the decisions that need a person.</p>
+<p class="note">Explore the <a href="examples/clo-challenge/Smart_Mapper_CLO_Challenge.html">controlled CLO challenge</a>: three source formats, 36 planted problems and documented detection gaps.</p>
+<div class="metrics" id="metrics"></div>
+<p class="note" id="reconciliation"></p>
+<nav aria-label="Report sections" role="tablist">
+<button id="tab-records" role="tab" aria-selected="true" aria-controls="records" data-tab="records">Standardized loans</button>
+<button id="tab-sources" role="tab" aria-selected="false" aria-controls="sources" data-tab="sources">Source files</button>
+<button id="tab-rules" role="tab" aria-selected="false" aria-controls="rules" data-tab="rules">Mappings &amp; scope</button>
+</nav>
+<section class="section" id="records" role="tabpanel" aria-labelledby="tab-records">
+<div class="panel"><div class="toolbar"><div class="filters" aria-label="Record status"><button class="filter active" data-filter="ALL">All records</button><button class="filter" data-filter="REVIEW">Needs review</button><button class="filter" data-filter="READY">Ready</button></div><input id="search" type="search" aria-label="Find a loan or counterparty" placeholder="Find loan or counterparty"></div>
+<div class="scroll"><table><thead><tr><th>Loan / source row</th><th>Counterparty</th><th>Balance</th><th>Currency</th><th>Reporting date</th><th>Status</th><th>Review</th></tr></thead><tbody id="loan-rows"></tbody></table></div>
+<p class="note">Select a loan ID to inspect its original values, transformations, and exceptions. “Ready” means it passed this demonstration’s rules.</p>
+<div class="exports"><button class="download" data-export="records">Download all rows · CSV</button><button class="download" data-export="ready">Download ready rows · CSV</button><button class="download" data-export="exceptions">Download exceptions · CSV</button><button class="download" data-export="lineage">Download lineage · CSV</button></div></div>
+<div class="panel" id="detail" aria-live="polite"></div>
+</section>
+<section class="section" id="sources" role="tabpanel" aria-labelledby="tab-sources" hidden><div class="panel"><h2>What arrived from each counterparty</h2><p class="scope">Every record below is fictional. Formats and data problems are deliberate so the transformations can be checked.</p><div id="source-tables"></div></div></section>
+<section class="section" id="rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+<div class="grid2"><div class="panel"><div class="step">01 · STANDARDIZE</div><h2>Apply declared conventions</h2><p class="scope">Column mappings, date conventions, decimal separators, units and status labels come from explicit configuration. IDs retain leading zeros. Missing amounts remain distinct from zero.</p></div><div class="panel"><div class="step">02 · REVIEW</div><h2>Keep uncertainty visible</h2><p class="scope">Missing or ambiguous values remain unresolved. Duplicate identifiers and inconsistent dates keep a row in review. Every input row stays in the full output.</p></div></div>
+<div class="panel"><h2>Configured mappings</h2><p class="scope">These mappings are supplied for the example. Automatic mapping discovery and model inference are outside this demonstration.</p><div id="mapping-table"></div><details><summary>Inspect the complete mapping configuration</summary><pre id="mapping-json"></pre></details><details><summary>Inspect the canonical field definitions</summary><pre id="schema-json"></pre></details></div>
+<div class="panel"><h2>A concrete pilot conversation</h2><p class="scope">“Can we turn two of your recurring counterparty formats into one traceable dataset and measure how much review work remains?” A paid pilot can compare reviewer minutes per file, the share of records needing attention, and time to resolve exceptions against the existing process.</p><p class="note">This example demonstrates configured mapping and validation. It does not establish production readiness, regulatory compliance, bank adoption or measured time savings. The canonical schema is specific to this demo; a connection to an existing Deeploans pipeline would require a reviewed adapter.</p></div>
+</section>
+<footer><span>Algoritmica · Smart Mapper · 24 December 2026</span><span>Offline report · No external assets or network calls</span></footer>
+</main>
+<script id="demo-data" type="application/json">__DEMO_DATA__</script>
+<script>
+'use strict';
+const DATA=JSON.parse(document.getElementById('demo-data').textContent);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const missing=value=>value===null||value===undefined||value==='';
+const show=value=>missing(value)?'<span class="missing">Unresolved</span>':esc(value);
+const badge=status=>`<span class="badge ${status==='READY'?'ready':'review'}">${esc(status)}</span>`;
+let filter='ALL', selected=DATA.records.find(r=>r.review_status==='REVIEW')?.record_id||DATA.records[0]?.record_id;
+const sum=DATA.summary;
+document.getElementById('metrics').innerHTML=[['',sum.total_rows,'Input records'],['ready',sum.ready_rows,'Ready under demo rules'],['review',sum.review_rows,'Records needing review'],['',sum.issue_count,'Individual exceptions']].map(([cls,n,title])=>`<div class="metric ${cls}"><b>${esc(n)}</b><span>${esc(title)}</span></div>`).join('');
+document.getElementById('reconciliation').textContent=`${sum.total_rows} input rows = ${sum.ready_rows} ready + ${sum.review_rows} for review. All rows retained. ${sum.lineage_count} field-level lineage entries. Exception counts may exceed affected-record counts.`;
+function renderRows(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const rows=DATA.records.filter(r=>(filter==='ALL'||r.review_status===filter)&&[r.loan_id,r.counterparty_id,r.borrower_id,r.record_id].some(v=>String(v??'').toLowerCase().includes(q)));
+ if(!rows.some(r=>r.record_id===selected))selected=rows[0]?.record_id;
+ document.getElementById('loan-rows').innerHTML=rows.length?rows.map(r=>`<tr class="${r.record_id===selected?'selected':''}"><td><button class="record-button" data-record="${esc(r.record_id)}">${missing(r.loan_id)?'Missing ID':esc(r.loan_id)}</button><div class="tiny">${esc(r.record_id)}</div></td><td>${esc(r.counterparty_id)}</td><td class="money">${show(r.outstanding_balance)}</td><td>${show(r.currency)}</td><td>${show(r.reporting_date)}</td><td>${show(r.loan_status)}</td><td>${badge(r.review_status)}</td></tr>`).join(''):'<tr><td class="empty" colspan="7">No records match this filter.</td></tr>';
+ renderDetail();
+}
+function renderDetail(){
+ const r=DATA.records.find(x=>x.record_id===selected);if(!r){document.getElementById('detail').innerHTML='<p class="empty">Choose a different filter to inspect a record.</p>';return;}
+ const issues=DATA.exceptions.filter(x=>x.record_id===selected), trace=DATA.lineage.filter(x=>x.record_id===selected);
+ document.getElementById('detail').innerHTML=`<div class="trace-title"><div><h2>Trace loan ${esc(r.loan_id||'with missing ID')}</h2><p>${esc(r.counterparty_id)} · ${esc(r.record_id)}</p></div>${badge(r.review_status)}</div>`+
+ (issues.length?issues.map(i=>`<div class="issue"><strong>${esc(i.field)} · ${esc(i.code)}</strong><p>${esc(i.message)}</p><p class="action"><b>Next action:</b> ${esc(i.action)}</p></div>`).join(''):'<div class="good">No blocking exceptions under the configured demonstration rules.</div>')+
+ `<h3 style="margin-top:20px">From original value to standardized field</h3><div class="scroll"><table><thead><tr><th>Target field</th><th>Source</th><th>Original value</th><th>Standardized value</th><th>Transformation / decision</th></tr></thead><tbody>${trace.map(t=>`<tr><td><code>${esc(t.target_field)}</code></td><td class="wrap">${esc(t.source_file)}<div class="tiny">Row ${esc(t.source_row)} · ${esc(t.source_column)}</div></td><td>${missing(t.raw_value)?'<span class="missing">Empty in source</span>':esc(t.raw_value)}</td><td>${show(t.normalized_value)}</td><td class="wrap">${esc(t.rule)}<div class="tiny">${esc(t.state)} · mapping ${esc(t.mapping_version)}</div></td></tr>`).join('')}</tbody></table></div>`;
+}
+document.getElementById('loan-rows').addEventListener('click',event=>{const el=event.target.closest('[data-record]');if(!el)return;selected=el.dataset.record;renderRows();renderDetail();});
+document.getElementById('search').addEventListener('input',renderRows);
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===button));renderRows();}));
+document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===button?'true':'false'));document.querySelectorAll('.section').forEach(section=>section.hidden=section.id!==button.dataset.tab);}));
+document.getElementById('source-tables').innerHTML=DATA.sources.map(source=>`<div class="source-card"><h3>${esc(source.counterparty_id)}</h3><p class="note">${esc(source.filename)} · ${source.rows.length} synthetic records · delimiter ${esc(JSON.stringify(source.delimiter))}</p><div class="scroll"><table><thead><tr>${source.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${source.rows.map(row=>`<tr>${source.columns.map(c=>`<td>${missing(row[c])?'<span class="missing">Empty</span>':esc(row[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`).join('');
+document.getElementById('mapping-json').textContent=JSON.stringify(DATA.mappings,null,2);
+document.getElementById('schema-json').textContent=JSON.stringify(DATA.schema,null,2);
+const mappingPairs=new Map();DATA.lineage.forEach(t=>{const key=[t.counterparty_id,t.source_column,t.target_field,t.rule].join('|');if(!mappingPairs.has(key))mappingPairs.set(key,t);});
+document.getElementById('mapping-table').innerHTML=`<div class="scroll" style="margin-top:15px"><table><thead><tr><th>Counterparty</th><th>Source column</th><th>Target field</th><th>Rule</th></tr></thead><tbody>${[...mappingPairs.values()].map(t=>`<tr><td>${esc(t.counterparty_id)}</td><td>${esc(t.source_column)}</td><td><code>${esc(t.target_field)}</code></td><td class="wrap">${esc(t.rule)}</td></tr>`).join('')}</tbody></table></div>`;
+function exportCsv(kind){
+ const rows=kind==='ready'?DATA.records.filter(r=>r.review_status==='READY'):DATA[kind];
+ const fieldHeaders=DATA.schema.fields.map(field=>field.name);
+ const headers={records:fieldHeaders,ready:fieldHeaders,exceptions:['record_id','field','code','message','action','severity'],lineage:['record_id','counterparty_id','source_file','source_row','target_field','source_column','raw_value','normalized_value','rule','state','mapping_version']}[kind];
+ const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const csv=[headers.map(quote).join(','),...rows.map(row=>headers.map(key=>quote(row[key])).join(','))].join('\r\n')+'\r\n';
+ const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+ const anchor=document.createElement('a');anchor.href=url;anchor.download=`smart_mapper_${kind}.csv`;document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.querySelectorAll('[data-export]').forEach(button=>button.addEventListener('click',()=>exportCsv(button.dataset.export)));
+renderRows();renderDetail();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+runs/
+execution_receipt.json
+__pycache__/
+*.pyc
+fixtures_regenerated/
+/Smart_Mapper_CLO_Challenge.html
+/fixtures/holdout/oracle.json

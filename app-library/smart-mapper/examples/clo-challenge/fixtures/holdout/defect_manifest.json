@@ -1,0 +1,1247 @@
+[
+  {
+    "case_id": "CP_A_missing_balance",
+    "type": "missing_balance",
+    "profile_id": "CP_A",
+    "source_file": "counterparty_a.csv",
+    "record_ids": [
+      "CP_A:2"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "outstanding_balance",
+      "code": "MISSING_VALUE"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_A:2",
+        "source_row": 2,
+        "original_source_row": 2,
+        "source_column": "Principal Balance",
+        "original_source_column": "current_balance",
+        "before": "1,229,567.66",
+        "after": "",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "outstanding_balance"
+    ],
+    "description": "Required balance removed; no value may be guessed."
+  },
+  {
+    "case_id": "CP_A_invalid_amount",
+    "type": "invalid_amount",
+    "profile_id": "CP_A",
+    "source_file": "counterparty_a.csv",
+    "record_ids": [
+      "CP_A:3"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "outstanding_balance",
+      "code": "INVALID_AMOUNT"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_A:3",
+        "source_row": 3,
+        "original_source_row": 5,
+        "source_column": "Principal Balance",
+        "original_source_column": "current_balance",
+        "before": "745,623.43",
+        "after": "1.234,56",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "outstanding_balance"
+    ],
+    "description": "Amount uses separators inconsistent with the declared source convention."
+  },
+  {
+    "case_id": "CP_A_invalid_date",
+    "type": "invalid_date",
+    "profile_id": "CP_A",
+    "source_file": "counterparty_a.csv",
+    "record_ids": [
+      "CP_A:4"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "reporting_date",
+      "code": "INVALID_DATE_FORMAT"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_A:4",
+        "source_row": 4,
+        "original_source_row": 8,
+        "source_column": "As Of Date",
+        "original_source_column": "reporting_date",
+        "before": "2026-01-31",
+        "after": "2026-02-30",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "reporting_date"
+    ],
+    "description": "Reporting date is 30 February, an impossible calendar date."
+  },
+  {
+    "case_id": "CP_A_unknown_status",
+    "type": "unknown_status",
+    "profile_id": "CP_A",
+    "source_file": "counterparty_a.csv",
+    "record_ids": [
+      "CP_A:5"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "loan_status",
+      "code": "UNKNOWN_STATUS"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_A:5",
+        "source_row": 5,
+        "original_source_row": 11,
+        "source_column": "Credit State",
+        "original_source_column": "credit_state",
+        "before": "Performing",
+        "after": "UNCONFIRMED",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "loan_status"
+    ],
+    "description": "Source status has no declared interpretation."
+  },
+  {
+    "case_id": "CP_A_unsupported_currency",
+    "type": "unsupported_currency",
+    "profile_id": "CP_A",
+    "source_file": "counterparty_a.csv",
+    "record_ids": [
+      "CP_A:7"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "currency",
+      "code": "UNSUPPORTED_CURRENCY"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_A:7",
+        "source_row": 7,
+        "original_source_row": 17,
+        "source_column": "Currency Code",
+        "original_source_column": "currency",
+        "before": "EUR",
+        "after": "USD",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "currency"
+    ],
+    "description": "USD is outside this demonstration source contract, which permits EUR and GBP."
+  },
+  {
+    "case_id": "CP_A_maturity_before_reporting",
+    "type": "maturity_before_reporting",
+    "profile_id": "CP_A",
+    "source_file": "counterparty_a.csv",
+    "record_ids": [
+      "CP_A:8"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "maturity_date",
+      "code": "MATURITY_BEFORE_REPORTING"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_A:8",
+        "source_row": 8,
+        "original_source_row": 20,
+        "source_column": "Contractual Maturity",
+        "original_source_column": "maturity_date",
+        "before": "2032-10-28",
+        "after": "2020-01-31",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "maturity_date"
+    ],
+    "description": "Contractual maturity is replaced by a past date; contextual review is needed, not automatic correction."
+  },
+  {
+    "case_id": "CP_A_duplicate_snapshot",
+    "type": "duplicate_snapshot",
+    "profile_id": "CP_A",
+    "source_file": "counterparty_a.csv",
+    "record_ids": [
+      "CP_A:9",
+      "CP_A:260"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "loan_id",
+      "code": "DUPLICATE_LOAN_SNAPSHOT"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_A:260",
+        "source_row": 260,
+        "original_source_row": 23,
+        "source_column": "[entire row]",
+        "original_source_column": "[entire row]",
+        "before": null,
+        "after": {
+          "clo_id": "SYNCLO-2026-1",
+          "transaction_name": "Synthetic CLO Europe 2026-1",
+          "manager_name": "Synthetic Credit Managers LLP",
+          "As Of Date": "2026-01-31",
+          "Currency Code": "EUR",
+          "Facility Reference": "FAC2026_00022",
+          "facility_type": "Term Loan B",
+          "original_facility_amount": "1890775.05",
+          "original_term_months": "72",
+          "spread_bps": "410.0",
+          "interest_rate_floor_pct": "0.5",
+          "reference_rate_pct": "2.85",
+          "acquisition_price": "99.814",
+          "current_market_price": "98.977",
+          "senior_secured_flag": "Y",
+          "covenant_lite_flag": "Y",
+          "Credit State": "Performing",
+          "rating_at_cutoff": "B+",
+          "seasoning_months": "20",
+          "Principal Balance": "1,890,775.05",
+          "recovery_amount": "0.0",
+          "origination_date": "2024-05-28",
+          "acquisition_date": "2026-01-31",
+          "Contractual Maturity": "2030-05-28",
+          "months_to_maturity": "52",
+          "months_in_portfolio": "0",
+          "ebitda_eur": "81735127.0",
+          "enterprise_value_eur": "711504281.0",
+          "interest_coverage_ratio": "621.99",
+          "all_in_coupon_pct": "6.95",
+          "current_par": "1890775.05",
+          "market_value": "1871432.42",
+          "rating_bucket": "B",
+          "credit_factor": "1195",
+          "watchlist_flag": "N",
+          "distressed_flag": "N",
+          "default_flag": "N",
+          "ccc_flag": "N",
+          "second_lien_flag": "N",
+          "defaulted_obligation_flag": "N",
+          "currency_eligible_flag": "Y",
+          "maturity_eligible_flag": "Y",
+          "eligible_asset_flag": "Y",
+          "expected_recovery_pct": "62.0",
+          "par_at_default": "",
+          "newly_defaulted_par": "0.0",
+          "realised_loss": "0.0",
+          "default_date": "",
+          "recovery_date": "",
+          "sale_date": "",
+          "industry_concentration_bucket": "TMT",
+          "Borrower Reference": "OBL00024",
+          "industry": "Software",
+          "obligor_country": "Other Europe",
+          "public_private_flag": "N",
+          "revenue_eur": "429281129",
+          "ebitda_margin_pct": "19.04",
+          "leverage_ratio": "5.1"
+        },
+        "operation": "append_duplicate",
+        "duplicates_record_id": "CP_A:9"
+      }
+    ],
+    "targeted_canonical_fields": [],
+    "description": "A second identical facility/date snapshot is appended; both observations need review and must be retained."
+  },
+  {
+    "case_id": "CP_A_missing_facility_id",
+    "type": "missing_facility_id",
+    "profile_id": "CP_A",
+    "source_file": "counterparty_a.csv",
+    "record_ids": [
+      "CP_A:10"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "loan_id",
+      "code": "MISSING_VALUE"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_A:10",
+        "source_row": 10,
+        "original_source_row": 26,
+        "source_column": "Facility Reference",
+        "original_source_column": "facility_id",
+        "before": "FAC2026_00025",
+        "after": "",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "loan_id"
+    ],
+    "description": "Required facility identifier removed; it cannot be inferred safely."
+  },
+  {
+    "case_id": "CP_A_balance_unit_shift",
+    "type": "balance_unit_shift",
+    "profile_id": "CP_A",
+    "source_file": "counterparty_a.csv",
+    "record_ids": [
+      "CP_A:11"
+    ],
+    "expected_review": true,
+    "scope": "unconfigured_cross_field_check",
+    "expected_issue": null,
+    "mutations": [
+      {
+        "record_id": "CP_A:11",
+        "source_row": 11,
+        "original_source_row": 29,
+        "source_column": "Principal Balance",
+        "original_source_column": "current_balance",
+        "before": "421,253.45",
+        "after": "421,253,450.00",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "outstanding_balance"
+    ],
+    "description": "Balance multiplied by 1,000 without declaring a unit change; unchanged current_par provides an additional reconciliation field."
+  },
+  {
+    "case_id": "CP_A_default_flag_inconsistency",
+    "type": "default_flag_inconsistency",
+    "profile_id": "CP_A",
+    "source_file": "counterparty_a.csv",
+    "record_ids": [
+      "CP_A:12"
+    ],
+    "expected_review": true,
+    "scope": "unconfigured_cross_field_check",
+    "expected_issue": null,
+    "mutations": [
+      {
+        "record_id": "CP_A:12",
+        "source_row": 12,
+        "original_source_row": 32,
+        "source_column": "default_flag",
+        "original_source_column": "default_flag",
+        "before": "N",
+        "after": "Y",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [],
+    "description": "A Performing facility is labelled default_flag=Y; the unmodified credit state and flag contradict one another."
+  },
+  {
+    "case_id": "CP_A_market_value_inconsistency",
+    "type": "market_value_inconsistency",
+    "profile_id": "CP_A",
+    "source_file": "counterparty_a.csv",
+    "record_ids": [
+      "CP_A:13"
+    ],
+    "expected_review": true,
+    "scope": "unconfigured_cross_field_check",
+    "expected_issue": null,
+    "mutations": [
+      {
+        "record_id": "CP_A:13",
+        "source_row": 13,
+        "original_source_row": 35,
+        "source_column": "market_value",
+        "original_source_column": "market_value",
+        "before": "697378.24",
+        "after": "709723.91",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [],
+    "description": "Market value is increased by 12,345.67 while par and price stay unchanged."
+  },
+  {
+    "case_id": "CP_A_wrong_obligor_reference",
+    "type": "wrong_obligor_reference",
+    "profile_id": "CP_A",
+    "source_file": "counterparty_a.csv",
+    "record_ids": [
+      "CP_A:259"
+    ],
+    "expected_review": true,
+    "scope": "reference_only_discrepancy",
+    "expected_issue": null,
+    "mutations": [
+      {
+        "record_id": "CP_A:259",
+        "source_row": 259,
+        "original_source_row": 762,
+        "source_column": "Borrower Reference",
+        "original_source_column": "obligor_id",
+        "before": "OBL00059",
+        "after": "OBL90001",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "borrower_id"
+    ],
+    "description": "A single-observation June facility is assigned a new plausible obligor ID; external reference evidence is needed to know the ID is wrong."
+  },
+  {
+    "case_id": "CP_B_missing_balance",
+    "type": "missing_balance",
+    "profile_id": "CP_B",
+    "source_file": "counterparty_b.csv",
+    "record_ids": [
+      "CP_B:2"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "outstanding_balance",
+      "code": "MISSING_VALUE"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_B:2",
+        "source_row": 2,
+        "original_source_row": 3,
+        "source_column": "saldo_residuo",
+        "original_source_column": "current_balance",
+        "before": "646.064,99",
+        "after": "",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "outstanding_balance"
+    ],
+    "description": "Required balance removed; no value may be guessed."
+  },
+  {
+    "case_id": "CP_B_invalid_amount",
+    "type": "invalid_amount",
+    "profile_id": "CP_B",
+    "source_file": "counterparty_b.csv",
+    "record_ids": [
+      "CP_B:3"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "outstanding_balance",
+      "code": "INVALID_AMOUNT"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_B:3",
+        "source_row": 3,
+        "original_source_row": 6,
+        "source_column": "saldo_residuo",
+        "original_source_column": "current_balance",
+        "before": "1.017.243,20",
+        "after": "1,234.56",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "outstanding_balance"
+    ],
+    "description": "Amount uses separators inconsistent with the declared source convention."
+  },
+  {
+    "case_id": "CP_B_invalid_date",
+    "type": "invalid_date",
+    "profile_id": "CP_B",
+    "source_file": "counterparty_b.csv",
+    "record_ids": [
+      "CP_B:5"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "reporting_date",
+      "code": "INVALID_DATE_FORMAT"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_B:5",
+        "source_row": 5,
+        "original_source_row": 12,
+        "source_column": "data_rilevazione",
+        "original_source_column": "reporting_date",
+        "before": "31/01/2026",
+        "after": "30/02/2026",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "reporting_date"
+    ],
+    "description": "Reporting date is 30 February, an impossible calendar date."
+  },
+  {
+    "case_id": "CP_B_unknown_status",
+    "type": "unknown_status",
+    "profile_id": "CP_B",
+    "source_file": "counterparty_b.csv",
+    "record_ids": [
+      "CP_B:6"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "loan_status",
+      "code": "UNKNOWN_STATUS"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_B:6",
+        "source_row": 6,
+        "original_source_row": 15,
+        "source_column": "stato_credito",
+        "original_source_column": "credit_state",
+        "before": "regolare",
+        "after": "UNCONFIRMED",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "loan_status"
+    ],
+    "description": "Source status has no declared interpretation."
+  },
+  {
+    "case_id": "CP_B_unsupported_currency",
+    "type": "unsupported_currency",
+    "profile_id": "CP_B",
+    "source_file": "counterparty_b.csv",
+    "record_ids": [
+      "CP_B:7"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "currency",
+      "code": "UNSUPPORTED_CURRENCY"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_B:7",
+        "source_row": 7,
+        "original_source_row": 18,
+        "source_column": "divisa",
+        "original_source_column": "currency",
+        "before": "EUR",
+        "after": "USD",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "currency"
+    ],
+    "description": "USD is outside this demonstration source contract, which permits EUR and GBP."
+  },
+  {
+    "case_id": "CP_B_maturity_before_reporting",
+    "type": "maturity_before_reporting",
+    "profile_id": "CP_B",
+    "source_file": "counterparty_b.csv",
+    "record_ids": [
+      "CP_B:8"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "maturity_date",
+      "code": "MATURITY_BEFORE_REPORTING"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_B:8",
+        "source_row": 8,
+        "original_source_row": 21,
+        "source_column": "scadenza",
+        "original_source_column": "maturity_date",
+        "before": "28/05/2031",
+        "after": "31/01/2020",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "maturity_date"
+    ],
+    "description": "Contractual maturity is replaced by a past date; contextual review is needed, not automatic correction."
+  },
+  {
+    "case_id": "CP_B_duplicate_snapshot",
+    "type": "duplicate_snapshot",
+    "profile_id": "CP_B",
+    "source_file": "counterparty_b.csv",
+    "record_ids": [
+      "CP_B:9",
+      "CP_B:257"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "loan_id",
+      "code": "DUPLICATE_LOAN_SNAPSHOT"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_B:257",
+        "source_row": 257,
+        "original_source_row": 24,
+        "source_column": "[entire row]",
+        "original_source_column": "[entire row]",
+        "before": null,
+        "after": {
+          "clo_id": "SYNCLO-2026-1",
+          "transaction_name": "Synthetic CLO Europe 2026-1",
+          "manager_name": "Synthetic Credit Managers LLP",
+          "data_rilevazione": "31/01/2026",
+          "divisa": "EUR",
+          "id_finanziamento": "FAC2026_00023",
+          "facility_type": "Term Loan B",
+          "original_facility_amount": "749766.45",
+          "original_term_months": "84",
+          "spread_bps": "480.0",
+          "interest_rate_floor_pct": "0.0",
+          "reference_rate_pct": "2.85",
+          "acquisition_price": "97.809",
+          "current_market_price": "98.6",
+          "senior_secured_flag": "Y",
+          "covenant_lite_flag": "Y",
+          "stato_credito": "regolare",
+          "rating_at_cutoff": "CCC+",
+          "seasoning_months": "1",
+          "saldo_residuo": "749.766,45",
+          "recovery_amount": "0.0",
+          "origination_date": "2025-12-28",
+          "acquisition_date": "2026-01-31",
+          "scadenza": "28/12/2032",
+          "months_to_maturity": "83",
+          "months_in_portfolio": "0",
+          "ebitda_eur": "104692191.0",
+          "enterprise_value_eur": "854811740.0",
+          "interest_coverage_ratio": "1825.27",
+          "all_in_coupon_pct": "7.65",
+          "current_par": "749766.45",
+          "market_value": "739269.72",
+          "rating_bucket": "CCC",
+          "credit_factor": "3562",
+          "watchlist_flag": "N",
+          "distressed_flag": "N",
+          "default_flag": "N",
+          "ccc_flag": "Y",
+          "second_lien_flag": "N",
+          "defaulted_obligation_flag": "N",
+          "currency_eligible_flag": "Y",
+          "maturity_eligible_flag": "Y",
+          "eligible_asset_flag": "Y",
+          "expected_recovery_pct": "62.0",
+          "par_at_default": "",
+          "newly_defaulted_par": "0.0",
+          "realised_loss": "0.0",
+          "default_date": "",
+          "recovery_date": "",
+          "sale_date": "",
+          "industry_concentration_bucket": "Consumer",
+          "id_debitore": "OBL00037",
+          "industry": "Consumer Products",
+          "obligor_country": "Italy",
+          "public_private_flag": "N",
+          "revenue_eur": "364273454",
+          "ebitda_margin_pct": "28.74",
+          "leverage_ratio": "6.3"
+        },
+        "operation": "append_duplicate",
+        "duplicates_record_id": "CP_B:9"
+      }
+    ],
+    "targeted_canonical_fields": [],
+    "description": "A second identical facility/date snapshot is appended; both observations need review and must be retained."
+  },
+  {
+    "case_id": "CP_B_missing_facility_id",
+    "type": "missing_facility_id",
+    "profile_id": "CP_B",
+    "source_file": "counterparty_b.csv",
+    "record_ids": [
+      "CP_B:10"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "loan_id",
+      "code": "MISSING_VALUE"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_B:10",
+        "source_row": 10,
+        "original_source_row": 27,
+        "source_column": "id_finanziamento",
+        "original_source_column": "facility_id",
+        "before": "FAC2026_00026",
+        "after": "",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "loan_id"
+    ],
+    "description": "Required facility identifier removed; it cannot be inferred safely."
+  },
+  {
+    "case_id": "CP_B_balance_unit_shift",
+    "type": "balance_unit_shift",
+    "profile_id": "CP_B",
+    "source_file": "counterparty_b.csv",
+    "record_ids": [
+      "CP_B:11"
+    ],
+    "expected_review": true,
+    "scope": "unconfigured_cross_field_check",
+    "expected_issue": null,
+    "mutations": [
+      {
+        "record_id": "CP_B:11",
+        "source_row": 11,
+        "original_source_row": 30,
+        "source_column": "saldo_residuo",
+        "original_source_column": "current_balance",
+        "before": "872.758,55",
+        "after": "872.758.550,00",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "outstanding_balance"
+    ],
+    "description": "Balance multiplied by 1,000 without declaring a unit change; unchanged current_par provides an additional reconciliation field."
+  },
+  {
+    "case_id": "CP_B_default_flag_inconsistency",
+    "type": "default_flag_inconsistency",
+    "profile_id": "CP_B",
+    "source_file": "counterparty_b.csv",
+    "record_ids": [
+      "CP_B:12"
+    ],
+    "expected_review": true,
+    "scope": "unconfigured_cross_field_check",
+    "expected_issue": null,
+    "mutations": [
+      {
+        "record_id": "CP_B:12",
+        "source_row": 12,
+        "original_source_row": 33,
+        "source_column": "default_flag",
+        "original_source_column": "default_flag",
+        "before": "N",
+        "after": "Y",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [],
+    "description": "A Performing facility is labelled default_flag=Y; the unmodified credit state and flag contradict one another."
+  },
+  {
+    "case_id": "CP_B_market_value_inconsistency",
+    "type": "market_value_inconsistency",
+    "profile_id": "CP_B",
+    "source_file": "counterparty_b.csv",
+    "record_ids": [
+      "CP_B:13"
+    ],
+    "expected_review": true,
+    "scope": "unconfigured_cross_field_check",
+    "expected_issue": null,
+    "mutations": [
+      {
+        "record_id": "CP_B:13",
+        "source_row": 13,
+        "original_source_row": 36,
+        "source_column": "market_value",
+        "original_source_column": "market_value",
+        "before": "331484.31",
+        "after": "343829.98",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [],
+    "description": "Market value is increased by 12,345.67 while par and price stay unchanged."
+  },
+  {
+    "case_id": "CP_B_wrong_obligor_reference",
+    "type": "wrong_obligor_reference",
+    "profile_id": "CP_B",
+    "source_file": "counterparty_b.csv",
+    "record_ids": [
+      "CP_B:256"
+    ],
+    "expected_review": true,
+    "scope": "reference_only_discrepancy",
+    "expected_issue": null,
+    "mutations": [
+      {
+        "record_id": "CP_B:256",
+        "source_row": 256,
+        "original_source_row": 760,
+        "source_column": "id_debitore",
+        "original_source_column": "obligor_id",
+        "before": "OBL00060",
+        "after": "OBL90002",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "borrower_id"
+    ],
+    "description": "A single-observation June facility is assigned a new plausible obligor ID; external reference evidence is needed to know the ID is wrong."
+  },
+  {
+    "case_id": "CP_C_missing_balance",
+    "type": "missing_balance",
+    "profile_id": "CP_C",
+    "source_file": "counterparty_c.tsv",
+    "record_ids": [
+      "CP_C:2"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "outstanding_balance",
+      "code": "MISSING_VALUE"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_C:2",
+        "source_row": 2,
+        "original_source_row": 4,
+        "source_column": "outstandingPrincipal",
+        "original_source_column": "current_balance",
+        "before": "822525.69",
+        "after": "",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "outstanding_balance"
+    ],
+    "description": "Required balance removed; no value may be guessed."
+  },
+  {
+    "case_id": "CP_C_invalid_amount",
+    "type": "invalid_amount",
+    "profile_id": "CP_C",
+    "source_file": "counterparty_c.tsv",
+    "record_ids": [
+      "CP_C:3"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "outstanding_balance",
+      "code": "INVALID_AMOUNT"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_C:3",
+        "source_row": 3,
+        "original_source_row": 7,
+        "source_column": "outstandingPrincipal",
+        "original_source_column": "current_balance",
+        "before": "1974743.97",
+        "after": "1.234,56",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "outstanding_balance"
+    ],
+    "description": "Amount uses separators inconsistent with the declared source convention."
+  },
+  {
+    "case_id": "CP_C_invalid_date",
+    "type": "invalid_date",
+    "profile_id": "CP_C",
+    "source_file": "counterparty_c.tsv",
+    "record_ids": [
+      "CP_C:5"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "reporting_date",
+      "code": "INVALID_DATE_FORMAT"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_C:5",
+        "source_row": 5,
+        "original_source_row": 13,
+        "source_column": "reportDate",
+        "original_source_column": "reporting_date",
+        "before": "01/31/2026",
+        "after": "02/30/2026",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "reporting_date"
+    ],
+    "description": "Reporting date is 30 February, an impossible calendar date."
+  },
+  {
+    "case_id": "CP_C_unknown_status",
+    "type": "unknown_status",
+    "profile_id": "CP_C",
+    "source_file": "counterparty_c.tsv",
+    "record_ids": [
+      "CP_C:6"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "loan_status",
+      "code": "UNKNOWN_STATUS"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_C:6",
+        "source_row": 6,
+        "original_source_row": 16,
+        "source_column": "creditCode",
+        "original_source_column": "credit_state",
+        "before": "10",
+        "after": "UNCONFIRMED",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "loan_status"
+    ],
+    "description": "Source status has no declared interpretation."
+  },
+  {
+    "case_id": "CP_C_unsupported_currency",
+    "type": "unsupported_currency",
+    "profile_id": "CP_C",
+    "source_file": "counterparty_c.tsv",
+    "record_ids": [
+      "CP_C:7"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "currency",
+      "code": "UNSUPPORTED_CURRENCY"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_C:7",
+        "source_row": 7,
+        "original_source_row": 19,
+        "source_column": "currencyIso",
+        "original_source_column": "currency",
+        "before": "EUR",
+        "after": "USD",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "currency"
+    ],
+    "description": "USD is outside this demonstration source contract, which permits EUR and GBP."
+  },
+  {
+    "case_id": "CP_C_maturity_before_reporting",
+    "type": "maturity_before_reporting",
+    "profile_id": "CP_C",
+    "source_file": "counterparty_c.tsv",
+    "record_ids": [
+      "CP_C:8"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "maturity_date",
+      "code": "MATURITY_BEFORE_REPORTING"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_C:8",
+        "source_row": 8,
+        "original_source_row": 22,
+        "source_column": "legalFinalDate",
+        "original_source_column": "maturity_date",
+        "before": "05/28/2031",
+        "after": "01/31/2020",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "maturity_date"
+    ],
+    "description": "Contractual maturity is replaced by a past date; contextual review is needed, not automatic correction."
+  },
+  {
+    "case_id": "CP_C_duplicate_snapshot",
+    "type": "duplicate_snapshot",
+    "profile_id": "CP_C",
+    "source_file": "counterparty_c.tsv",
+    "record_ids": [
+      "CP_C:9",
+      "CP_C:250"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "loan_id",
+      "code": "DUPLICATE_LOAN_SNAPSHOT"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_C:250",
+        "source_row": 250,
+        "original_source_row": 25,
+        "source_column": "[entire row]",
+        "original_source_column": "[entire row]",
+        "before": null,
+        "after": {
+          "clo_id": "SYNCLO-2026-1",
+          "transaction_name": "Synthetic CLO Europe 2026-1",
+          "manager_name": "Synthetic Credit Managers LLP",
+          "reportDate": "01/31/2026",
+          "currencyIso": "EUR",
+          "loanRef": "FAC2026_00024",
+          "facility_type": "Term Loan B",
+          "original_facility_amount": "535966.07",
+          "original_term_months": "72",
+          "spread_bps": "499.0",
+          "interest_rate_floor_pct": "0.0",
+          "reference_rate_pct": "2.85",
+          "acquisition_price": "97.048",
+          "current_market_price": "96.69",
+          "senior_secured_flag": "Y",
+          "covenant_lite_flag": "N",
+          "creditCode": "10",
+          "rating_at_cutoff": "B-",
+          "seasoning_months": "10",
+          "outstandingPrincipal": "535966.07",
+          "recovery_amount": "0.0",
+          "origination_date": "2025-03-28",
+          "acquisition_date": "2026-01-31",
+          "legalFinalDate": "03/28/2031",
+          "months_to_maturity": "62",
+          "months_in_portfolio": "0",
+          "ebitda_eur": "101599696.0",
+          "enterprise_value_eur": "992324231.0",
+          "interest_coverage_ratio": "2417.9",
+          "all_in_coupon_pct": "7.84",
+          "current_par": "535966.07",
+          "market_value": "518225.59",
+          "rating_bucket": "B",
+          "credit_factor": "2522",
+          "watchlist_flag": "N",
+          "distressed_flag": "N",
+          "default_flag": "N",
+          "ccc_flag": "N",
+          "second_lien_flag": "N",
+          "defaulted_obligation_flag": "N",
+          "currency_eligible_flag": "Y",
+          "maturity_eligible_flag": "Y",
+          "eligible_asset_flag": "Y",
+          "expected_recovery_pct": "62.0",
+          "par_at_default": "",
+          "newly_defaulted_par": "0.0",
+          "realised_loss": "0.0",
+          "default_date": "",
+          "recovery_date": "",
+          "sale_date": "",
+          "industry_concentration_bucket": "Healthcare",
+          "customerRef": "OBL00033",
+          "industry": "Healthcare",
+          "obligor_country": "United Kingdom",
+          "public_private_flag": "N",
+          "revenue_eur": "575961996",
+          "ebitda_margin_pct": "17.64",
+          "leverage_ratio": "2.74"
+        },
+        "operation": "append_duplicate",
+        "duplicates_record_id": "CP_C:9"
+      }
+    ],
+    "targeted_canonical_fields": [],
+    "description": "A second identical facility/date snapshot is appended; both observations need review and must be retained."
+  },
+  {
+    "case_id": "CP_C_missing_facility_id",
+    "type": "missing_facility_id",
+    "profile_id": "CP_C",
+    "source_file": "counterparty_c.tsv",
+    "record_ids": [
+      "CP_C:10"
+    ],
+    "expected_review": true,
+    "scope": "configured_check",
+    "expected_issue": {
+      "field": "loan_id",
+      "code": "MISSING_VALUE"
+    },
+    "mutations": [
+      {
+        "record_id": "CP_C:10",
+        "source_row": 10,
+        "original_source_row": 28,
+        "source_column": "loanRef",
+        "original_source_column": "facility_id",
+        "before": "FAC2026_00027",
+        "after": "",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "loan_id"
+    ],
+    "description": "Required facility identifier removed; it cannot be inferred safely."
+  },
+  {
+    "case_id": "CP_C_balance_unit_shift",
+    "type": "balance_unit_shift",
+    "profile_id": "CP_C",
+    "source_file": "counterparty_c.tsv",
+    "record_ids": [
+      "CP_C:11"
+    ],
+    "expected_review": true,
+    "scope": "unconfigured_cross_field_check",
+    "expected_issue": null,
+    "mutations": [
+      {
+        "record_id": "CP_C:11",
+        "source_row": 11,
+        "original_source_row": 31,
+        "source_column": "outstandingPrincipal",
+        "original_source_column": "current_balance",
+        "before": "950565.28",
+        "after": "950565280.00",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "outstanding_balance"
+    ],
+    "description": "Balance multiplied by 1,000 without declaring a unit change; unchanged current_par provides an additional reconciliation field."
+  },
+  {
+    "case_id": "CP_C_default_flag_inconsistency",
+    "type": "default_flag_inconsistency",
+    "profile_id": "CP_C",
+    "source_file": "counterparty_c.tsv",
+    "record_ids": [
+      "CP_C:12"
+    ],
+    "expected_review": true,
+    "scope": "unconfigured_cross_field_check",
+    "expected_issue": null,
+    "mutations": [
+      {
+        "record_id": "CP_C:12",
+        "source_row": 12,
+        "original_source_row": 34,
+        "source_column": "default_flag",
+        "original_source_column": "default_flag",
+        "before": "N",
+        "after": "Y",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [],
+    "description": "A Performing facility is labelled default_flag=Y; the unmodified credit state and flag contradict one another."
+  },
+  {
+    "case_id": "CP_C_market_value_inconsistency",
+    "type": "market_value_inconsistency",
+    "profile_id": "CP_C",
+    "source_file": "counterparty_c.tsv",
+    "record_ids": [
+      "CP_C:13"
+    ],
+    "expected_review": true,
+    "scope": "unconfigured_cross_field_check",
+    "expected_issue": null,
+    "mutations": [
+      {
+        "record_id": "CP_C:13",
+        "source_row": 13,
+        "original_source_row": 37,
+        "source_column": "market_value",
+        "original_source_column": "market_value",
+        "before": "574722.02",
+        "after": "587067.69",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [],
+    "description": "Market value is increased by 12,345.67 while par and price stay unchanged."
+  },
+  {
+    "case_id": "CP_C_wrong_obligor_reference",
+    "type": "wrong_obligor_reference",
+    "profile_id": "CP_C",
+    "source_file": "counterparty_c.tsv",
+    "record_ids": [
+      "CP_C:249"
+    ],
+    "expected_review": true,
+    "scope": "reference_only_discrepancy",
+    "expected_issue": null,
+    "mutations": [
+      {
+        "record_id": "CP_C:249",
+        "source_row": 249,
+        "original_source_row": 761,
+        "source_column": "customerRef",
+        "original_source_column": "obligor_id",
+        "before": "OBL00058",
+        "after": "OBL90003",
+        "operation": "replace"
+      }
+    ],
+    "targeted_canonical_fields": [
+      "borrower_id"
+    ],
+    "description": "A single-observation June facility is assigned a new plausible obligor ID; external reference evidence is needed to know the ID is wrong."
+  }
+]

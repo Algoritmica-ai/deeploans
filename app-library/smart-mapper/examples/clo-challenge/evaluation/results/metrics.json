@@ -1,0 +1,314 @@
+{
+  "experiment": "Controlled synthetic CLO input standardisation and exception test",
+  "source_rows": 761,
+  "runs": {
+    "clean": {
+      "run": "clean",
+      "rows": 761,
+      "ready": 761,
+      "review": 0,
+      "exceptions": 0,
+      "lineage_entries": 7610,
+      "source_files": 3,
+      "mapped_fields_per_profile": 7,
+      "explicit_field_mappings": 21,
+      "source_columns_per_file": {
+        "counterparty_a.csv": 58,
+        "counterparty_b.csv": 58,
+        "counterparty_c.tsv": 58
+      },
+      "confusion": {
+        "TP": 0,
+        "FN": 0,
+        "FP": 0,
+        "TN": 761
+      },
+      "affected_rows": 0,
+      "unaffected_rows": 761,
+      "row_precision": null,
+      "row_recall_all_planted_scopes": null,
+      "unaffected_rows_exact": 761,
+      "unchanged_mapped_cells": 5327,
+      "unchanged_mapped_cells_correct": 5327,
+      "unaffected_mapped_cells": 5327,
+      "unaffected_mapped_cells_correct": 5327,
+      "automatic_format_changes": 2019,
+      "invalid_fields_expected_null": 0,
+      "invalid_fields_safely_null": 0,
+      "fields_expected_retained_for_review": 0,
+      "fields_retained_for_review": 0,
+      "reference_differing_cells_accepted_ready": 0,
+      "records_with_reference_differences_accepted_ready": 0,
+      "valid_controls": {
+        "Watchlist": {
+          "total": 28,
+          "review": 0,
+          "exact": 28
+        },
+        "zero_balance": {
+          "total": 9,
+          "review": 0,
+          "exact": 9
+        },
+        "Prepaid": {
+          "total": 9,
+          "review": 0,
+          "exact": 9
+        },
+        "Sold": {
+          "total": 3,
+          "review": 0,
+          "exact": 3
+        },
+        "Distressed": {
+          "total": 19,
+          "review": 0,
+          "exact": 19
+        }
+      },
+      "original_credit_state_counts": {
+        "Performing": 702,
+        "Watchlist": 28,
+        "Prepaid": 9,
+        "Sold": 3,
+        "Distressed": 19
+      },
+      "distinct_facilities": 160,
+      "repeat_facility_observations": 601,
+      "issue_counts_by_code": {},
+      "processor_unchanged": true,
+      "integrity_passed": true,
+      "integrity_failure_count": 0,
+      "integrity_failures": [],
+      "unmapped_source_cells_checked": 38811,
+      "hashes": {
+        "processor_sha256": "b1f1690686dc59ce086aac76b4311af6f13e337ac7cc72c0462882de899f1e7c",
+        "mappings_sha256": "dce077f36dc9fbbc9dcfec940d8695a3354b10e13153df645be0ac6f167d5650",
+        "output_sha256": "ad14e74ac6501734cc8ddad6d9cd321df9c91a7727dd9d41bed9de72c87c88bc"
+      }
+    },
+    "challenged": {
+      "run": "challenged",
+      "rows": 764,
+      "ready": 737,
+      "review": 27,
+      "exceptions": 27,
+      "lineage_entries": 7640,
+      "source_files": 3,
+      "mapped_fields_per_profile": 7,
+      "explicit_field_mappings": 21,
+      "source_columns_per_file": {
+        "counterparty_a.csv": 58,
+        "counterparty_b.csv": 58,
+        "counterparty_c.tsv": 58
+      },
+      "confusion": {
+        "TP": 27,
+        "FN": 12,
+        "FP": 0,
+        "TN": 725
+      },
+      "affected_rows": 39,
+      "unaffected_rows": 725,
+      "row_precision": 1.0,
+      "row_recall_all_planted_scopes": 0.692308,
+      "unaffected_rows_exact": 725,
+      "unchanged_mapped_cells": 5321,
+      "unchanged_mapped_cells_correct": 5321,
+      "unaffected_mapped_cells": 5075,
+      "unaffected_mapped_cells_correct": 5075,
+      "automatic_format_changes": null,
+      "invalid_fields_expected_null": 18,
+      "invalid_fields_safely_null": 18,
+      "fields_expected_retained_for_review": 3,
+      "fields_retained_for_review": 3,
+      "reference_differing_cells_accepted_ready": 6,
+      "records_with_reference_differences_accepted_ready": 6,
+      "valid_controls": {
+        "Watchlist": {
+          "total": 28,
+          "review": 0,
+          "exact": 28
+        },
+        "zero_balance": {
+          "total": 9,
+          "review": 0,
+          "exact": 9
+        },
+        "Prepaid": {
+          "total": 9,
+          "review": 0,
+          "exact": 9
+        },
+        "Sold": {
+          "total": 3,
+          "review": 0,
+          "exact": 3
+        },
+        "Distressed": {
+          "total": 19,
+          "review": 0,
+          "exact": 19
+        }
+      },
+      "original_credit_state_counts": {
+        "Performing": 705,
+        "Watchlist": 28,
+        "Prepaid": 9,
+        "Sold": 3,
+        "Distressed": 19
+      },
+      "distinct_facilities": 160,
+      "repeat_facility_observations": 604,
+      "issue_counts_by_code": {
+        "MISSING_VALUE": 6,
+        "INVALID_AMOUNT": 3,
+        "INVALID_DATE_FORMAT": 3,
+        "UNKNOWN_STATUS": 3,
+        "UNSUPPORTED_CURRENCY": 3,
+        "MATURITY_BEFORE_REPORTING": 3,
+        "DUPLICATE_LOAN_SNAPSHOT": 6
+      },
+      "processor_unchanged": true,
+      "integrity_passed": true,
+      "integrity_failure_count": 0,
+      "integrity_failures": [],
+      "unmapped_source_cells_checked": 38964,
+      "hashes": {
+        "processor_sha256": "b1f1690686dc59ce086aac76b4311af6f13e337ac7cc72c0462882de899f1e7c",
+        "mappings_sha256": "dce077f36dc9fbbc9dcfec940d8695a3354b10e13153df645be0ac6f167d5650",
+        "output_sha256": "d3c676c2546d0ed7621604cff07d9c1f8c1311771dac824a400652c7c5e2da28"
+      }
+    }
+  },
+  "cases": {
+    "total": 36,
+    "detected": 24,
+    "missed": 12,
+    "by_scope": {
+      "configured_check": {
+        "cases": 24,
+        "detected": 24,
+        "missed": 0,
+        "affected_rows": 27
+      },
+      "reference_only_discrepancy": {
+        "cases": 3,
+        "detected": 0,
+        "missed": 3,
+        "affected_rows": 3
+      },
+      "unconfigured_cross_field_check": {
+        "cases": 9,
+        "detected": 0,
+        "missed": 9,
+        "affected_rows": 9
+      }
+    },
+    "by_type": {
+      "balance_unit_shift": {
+        "cases": 3,
+        "detected": 0,
+        "missed": 3,
+        "affected_rows": 3
+      },
+      "default_flag_inconsistency": {
+        "cases": 3,
+        "detected": 0,
+        "missed": 3,
+        "affected_rows": 3
+      },
+      "duplicate_snapshot": {
+        "cases": 3,
+        "detected": 3,
+        "missed": 0,
+        "affected_rows": 6
+      },
+      "invalid_amount": {
+        "cases": 3,
+        "detected": 3,
+        "missed": 0,
+        "affected_rows": 3
+      },
+      "invalid_date": {
+        "cases": 3,
+        "detected": 3,
+        "missed": 0,
+        "affected_rows": 3
+      },
+      "market_value_inconsistency": {
+        "cases": 3,
+        "detected": 0,
+        "missed": 3,
+        "affected_rows": 3
+      },
+      "maturity_before_reporting": {
+        "cases": 3,
+        "detected": 3,
+        "missed": 0,
+        "affected_rows": 3
+      },
+      "missing_balance": {
+        "cases": 3,
+        "detected": 3,
+        "missed": 0,
+        "affected_rows": 3
+      },
+      "missing_facility_id": {
+        "cases": 3,
+        "detected": 3,
+        "missed": 0,
+        "affected_rows": 3
+      },
+      "unknown_status": {
+        "cases": 3,
+        "detected": 3,
+        "missed": 0,
+        "affected_rows": 3
+      },
+      "unsupported_currency": {
+        "cases": 3,
+        "detected": 3,
+        "missed": 0,
+        "affected_rows": 3
+      },
+      "wrong_obligor_reference": {
+        "cases": 3,
+        "detected": 0,
+        "missed": 3,
+        "affected_rows": 3
+      }
+    }
+  },
+  "mapping_effort": {
+    "profiles": 3,
+    "explicit_field_mappings": 21,
+    "automatic_schema_discovery": false,
+    "analyst_setup_time_measured": false,
+    "analyst_review_time_measured": false,
+    "claimed_time_saving": null,
+    "note": "Three source contracts and 21 field mappings were explicitly supplied. Tool execution latency is not analyst time."
+  },
+  "method": {
+    "processor_frozen": true,
+    "holdout_used_for_processing": false,
+    "oracle_compared_independently_to_original_csv": true,
+    "finding_is_not_a_correction": true,
+    "case_detection_requires_relevant_issue_on_each_affected_row": true,
+    "field_lineage_checked_against_physical_source_rows": true
+  },
+  "limitations": [
+    "Known constructed cases test these source contracts and checks; rates do not estimate real-bank defect prevalence or general accuracy.",
+    "Wrong-obligor substitutions are reference-only discrepancies and cannot be established from the seven mapped fields alone.",
+    "Cross-field CLO controls not configured in the demo are scored separately from the supported checks.",
+    "Mappings are supplied, not inferred. No analyst baseline or measured customer time saving exists.",
+    "A record in REVIEW has not been corrected or approved. Invalid values should remain unresolved."
+  ],
+  "evidence": {
+    "reference_csv_sha256": "9b92d62a6ba0b1ae0b0429504662f925aca7a8e79b7f864a6466881231f65934",
+    "oracle_sha256": "55a5bb050ee211bcc4dffdc5942189b184b596e3745a06f61d4bfd20ac2041a8",
+    "processor_sha256": "b1f1690686dc59ce086aac76b4311af6f13e337ac7cc72c0462882de899f1e7c"
+  },
+  "execution_timings": null,
+  "integrity_passed": true
+}
