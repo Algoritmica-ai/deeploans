@@ -1,0 +1,30 @@
+name: Test borrower file standardization demo
+
+on:
+  pull_request:
+    paths:
+      - 'app-library/borrower-file-standardization/**'
+      - '.github/workflows/test-borrower-file-standardization.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app-library/borrower-file-standardization/**'
+      - '.github/workflows/test-borrower-file-standardization.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Test configured normalization
+        working-directory: app-library/borrower-file-standardization
+        run: python3 -m unittest discover -s tests -v
+      - name: Regenerate the report
+        working-directory: app-library/borrower-file-standardization
+        run: python3 run_demo.py
+      - name: Check that the committed report is current
+        run: git diff --exit-code -- app-library/borrower-file-standardization/index.html

@@ -1,0 +1,17 @@
+{
+  "schema_version": "demo-1.0",
+  "synthetic": true,
+  "note": "Small demonstration schema; not an ESMA, ECB, bank-approved, or production schema. READY means only that the configured demo checks passed.",
+  "fields": [
+    {"name": "record_id", "type": "string", "required": true, "description": "Stable within this run: counterparty ID plus source CSV line number. It is not a permanent business key."},
+    {"name": "counterparty_id", "type": "string", "required": true, "description": "Fictional provider identifier from the explicit source mapping."},
+    {"name": "loan_id", "type": "string", "required": true, "description": "Source loan identifier; leading zeros preserved. Expected unique within a counterparty and reporting date."},
+    {"name": "borrower_id", "type": "string", "required": true, "description": "Source borrower identifier; leading zeros preserved."},
+    {"name": "reporting_date", "type": "date", "required": true, "description": "Snapshot date in YYYY-MM-DD format."},
+    {"name": "outstanding_balance", "type": "decimal", "required": true, "minimum": "0", "description": "Outstanding principal in units of the stated currency, with two decimal places. Missing is distinct from zero; no FX conversion occurs."},
+    {"name": "currency", "type": "string", "required": true, "description": "Currency code explicitly supplied by the source and allowed by its mapping."},
+    {"name": "maturity_date", "type": "date", "required": true, "description": "Contractual maturity date in YYYY-MM-DD format; this demo flags dates before reporting_date for review, without declaring the source date invalid."},
+    {"name": "loan_status", "type": "enum", "required": true, "allowed": ["CURRENT", "DELINQUENT", "CLOSED"], "description": "Status derived solely from the declared source code mapping."},
+    {"name": "review_status", "type": "enum", "required": true, "allowed": ["READY", "REVIEW"], "description": "READY passes this demo's configured checks; REVIEW has one or more blocking issues. Neither is a credit decision."}
+  ]
+}
