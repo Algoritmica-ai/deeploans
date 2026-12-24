@@ -1,0 +1,30 @@
+# Validation record
+
+Verified on 24 December 2026 using Python 3.12.
+
+`python3 run_demo.py` completed successfully and regenerated the canonical table,
+ready subset, exceptions, lineage, summary and self-contained HTML report.
+
+`python3 -m unittest discover -s tests -v` passed all eight checks covering:
+
+- Input-row and field-lineage reconciliation.
+- Ambiguous and unknown values left unresolved.
+- Duplicate snapshots retained and flagged individually.
+- Exact monetary conversion and strict number conventions.
+- A date requiring business-context review retained with an issue.
+- Missing amounts distinguished from zero and leading-zero identifiers preserved.
+- Reproducible outputs and exclusion of review records from the ready export.
+- Recoverable source rows and raw values.
+
+The included inputs yielded 12 canonical rows, 5 ready rows, 7 review rows,
+7 blocking issues and 120 lineage entries. These are properties of the designed
+synthetic fixture, not estimates of customer data quality.
+
+The generated report passed JavaScript syntax and HTML structure checks. CSV
+export logic was also exercised with Node: five ready rows, 120 lineage rows,
+and the correct headers for an empty exceptions list. Rebuilding the report
+produced identical bytes. Its
+embedded dataset matches those counts, and it references no external scripts,
+stylesheets or images. Visual browser rendering and interactive browser behavior
+were not verified in this environment because a working Chromium executable was
+unavailable. The report can be opened locally for that check.
